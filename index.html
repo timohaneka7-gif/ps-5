@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07152c">
+<title>PlayStation 5 — Home</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 72% 30%,#244d83 0,#102c50 32%,#07152c 72%,#040b18 100%)}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(125deg,transparent 30%,#4a83c51c 50%,transparent 70%);pointer-events:none}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;position:relative;z-index:2}
+.logo{font-size:22px;font-weight:700;letter-spacing:1px}.logo span{font-size:12px;font-weight:400;opacity:.7;margin-left:8px}
+.profile{display:flex;align-items:center;gap:16px;font-size:14px;color:#e4efff}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b8d8ff,#456ba3);display:grid;place-items:center;color:#10213b;font-weight:bold}
+.tabs{display:flex;gap:32px;padding:12px 5vw 24px;color:#a9bfdc;font-size:15px}.tabs .active{color:#fff;position:relative}.tabs .active:after{content:"";position:absolute;bottom:-12px;left:0;width:24px;height:2px;background:#fff;border-radius:3px}
+main{padding:4vh 5vw 0;position:relative;z-index:1}.section{font-size:14px;color:#d0e2fb;margin-bottom:18px}
+.tiles{display:flex;gap:14px;overflow-x:auto;padding:8px 3px 24px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}
+.tile{flex:0 0 clamp(120px,16vw,190px);height:clamp(120px,16vw,190px);border-radius:13px;position:relative;overflow:hidden;border:2px solid #ffffff20;box-shadow:0 10px 30px #0005;transition:.2s;cursor:pointer;background:#172d4b}
+.tile.selected{border:2px solid white;transform:scale(1.055);box-shadow:0 0 0 3px #ffffff25,0 18px 38px #0008}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}.tile .fallback{height:100%;display:grid;place-items:center;font-size:50px;background:linear-gradient(145deg,var(--a),var(--b))}.tile .name{position:absolute;left:12px;bottom:12px;font-size:14px;font-weight:600;text-shadow:0 2px 8px #000}
+.hero{margin-top:5vh;max-width:650px}.eyebrow{font-size:12px;letter-spacing:2px;color:#b9d2f3}.hero h1{font-size:clamp(28px,5vw,54px);margin:12px 0 10px;font-weight:500}.hero p{max-width:520px;color:#c4d6ed;line-height:1.5;font-size:15px}
+.actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}.btn{border:0;border-radius:30px;padding:13px 25px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#fff;color:#101c2c}.secondary{background:#ffffff1b;color:#fff;border:1px solid #ffffff45}
+.hint{position:fixed;bottom:18px;left:5vw;color:#a9bfdc;font-size:12px;z-index:2}.toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:24px;background:#f3f7ff;color:#10213b;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:600px){.top{height:64px}.tabs{gap:22px;font-size:13px}.tile{flex-basis:124px;height:124px}.hero{margin-top:3vh}.hint{bottom:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">PS5 <span>HOME</span></div><div class="profile"><span id="clock"></span><span>🔔</span><div class="avatar">P</div></div></header>
+<nav class="tabs"><span class="active">Игры</span><span>Медиа</span></nav>
+<main>
+<div class="section">Недавно играли</div>
+<div class="tiles" id="tiles">
+<div class="tile selected" data-title="Astro's Playroom" data-desc="Исследуй миры, созданные для знакомства с возможностями PlayStation." data-icon="🤖" style="--a:#1b75bd;--b:#172c75"><div class="fallback">🤖</div><div class="name">Astro's Playroom</div></div>
+<div class="tile" data-title="Minecraft" data-desc="Строй, исследуй и создавай собственный мир из блоков." data-icon="🌳" style="--a:#438c54;--b:#263d26"><div class="fallback">🌳</div><div class="name">Minecraft</div></div>
+<div class="tile" data-title="Gran Turismo" data-desc="Почувствуй скорость на легендарных трассах." data-icon="🏎️" style="--a:#b52d35;--b:#321c38"><div class="fallback">🏎️</div><div class="name">Gran Turismo</div></div>
+<div class="tile" data-title="Fortnite" data-desc="Собирай команду и отправляйся в большое приключение." data-icon="🎮" style="--a:#6646a8;--b:#152c61"><div class="fallback">🎮</div><div class="name">Fortnite</div></div>
+<div class="tile" data-title="Настройки" data-desc="Настрой интерфейс и параметры этой демонстрационной оболочки." data-icon="⚙️" style="--a:#54677d;--b:#172638"><div class="fallback">⚙️</div><div class="name">Настройки</div></div>
+</div>
+<section class="hero"><div class="eyebrow">PLAYSTATION 5</div><h1 id="title">Astro's Playroom</h1><p id="desc">Исследуй миры, созданные для знакомства с возможностями PlayStation.</p><div class="actions"><button class="btn primary" id="launch">Играть</button><button class="btn secondary" id="details">Подробнее</button></div></section>
+</main>
+<div class="hint">◀ ▶ Выбрать игру　　ENTER Запустить　　На телефоне — нажми на плитку</div><div class="toast" id="toast"></div>
+<script>
+const tiles=[...document.querySelectorAll('.tile')];let index=0;
+function select(i){index=(i+tiles.length)%tiles.length;tiles.forEach((t,n)=>t.classList.toggle('selected',n===index));let t=tiles[index];document.querySelector('#title').textContent=t.dataset.title;document.querySelector('#desc').textContent=t.dataset.desc;t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+function toast(s){let e=document.querySelector('#toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+tiles.forEach((t,i)=>t.addEventListener('click',()=>select(i)));
+document.querySelector('#launch').onclick=()=>toast('Демо-интерфейс: '+tiles[index].dataset.title);
+document.querySelector('#details').onclick=()=>toast(tiles[index].dataset.title+' — выбранная плитка');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')select(index+1);if(e.key==='ArrowLeft')select(index-1);if(e.key==='Enter')document.querySelector('#launch').click()});
+function tick(){document.querySelector('#clock').textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
+</script>
+</body></html>
